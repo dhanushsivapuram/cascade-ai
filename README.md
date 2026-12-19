@@ -26,3 +26,18 @@ python benchmark.py
 ```
 
 Eight unit tests cover delays, financial impact, cycles, convergent dependencies, mitigation, validation and budget ranking. A five-trial synthetic benchmark exercised 10,000 nodes and 9,999 edges; results vary by hardware. The API serves graph metadata, simulation, counterfactual approvals and an audit log.
+
+## Enterprise API (v2)
+
+Install dependencies and create accounts locally:
+
+```sh
+pip install -r requirements.txt
+python manage.py analyst analyst
+python manage.py approver approver
+uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000/docs to explore the API. POST `/v2/login` returns a one-hour bearer token. Use the token in the Authorization header. Analyst accounts can inspect topology, ingest and query events, run optimization and uncertainty analysis. Approver accounts can also record plans and inspect the approval log.
+
+A Dockerfile is included for the enterprise API. Mount a writable volume at `/data` for persistence. See [Architecture](ARCHITECTURE.md) for data model, evaluation results, and limitations. Run `python forecast.py` for the synthetic ML experiment, and `python -m unittest discover -v` for 17 unit and API integration tests.
